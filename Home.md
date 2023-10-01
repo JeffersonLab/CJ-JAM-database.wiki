@@ -1,7 +1,6 @@
 Welcome to the CJ-database wiki!
 For now all info in one page - will make it better later
 
-***
 # Plain text format
 The plain data files in the `data/CJ` directory are used as input files to the CJ global fitting program. 
 
@@ -27,7 +26,6 @@ In the header column:
 * `sys_tot`: total systematic error (all correlated and uncorrelated errors added in quadrature)
 * `day, dse, doc...`: names of the 13 sources of correlated error. 
 
-***
 # Data tables format
 （compatible with JAM-database. Data are provided in both xlsx and csv format)
 
