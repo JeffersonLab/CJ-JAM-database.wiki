@@ -1,16 +1,41 @@
 Welcome to the CJ-database wiki!
-（This page is adapted from the JAM-database)
+For now all info in one page - will make it better later
 
-For now some info in one page - will make it better later
+***
+# Plain text format
+The plain data files in the `data/CJ` directory are used as input files to the CJ global fitting program. 
+
+## Filename convention: 
+`{experiment name}_{observable}{target}`
+
+*An additional `_c` as suffix indicates the correlated errors are provided.
+
+## Data file example:
+In `data/CJ/slac_p_c`:
+
+`slac,F2,p target` ------------- data content
+
+`converted from 10010.xlsx` ----- additional notes (in this case, the data table ID)
+
+`*`
+
+`0.0210  13` ------------------- normalization factor in fraction, and number of correlated errors
+
+In the header column: 
+`x      Q2       F2   Ebeam      stat   sys_tot     sys_u   dsy  dse  drc ...` 
+* `stat`: total statistical error
+* `sys_tot`: total systematic error (all correlated and uncorrelated errors added in quadrature)
+* `day, dse, doc...`: names of the 13 sources of correlated error. 
 
 ***
 # Data tables format
+（compatible with JAM-database. Data are provided in both xlsx and csv format)
 
 ## Headers - generalities
 
 ### In general: 
 
-* __Calculated columns__: prepend a `*` (star) sign if the column was calculated using info from original source
+* __Extracted data__: prepend a `*` (star) sign if the column was extracted using info from original source
 
 ### Measurements:
 
@@ -29,24 +54,22 @@ The measured values are given by:
 * __relative vs. absolute errors:__  Prepend a `%` sign if error expressed as percent of the quoted `value` of the observable; otherwise, error interpreted as absolute value.
 
 
-# DIS
-
 ## Process characterization
 
+### DIS
 A complete characterization of an unpolarized DIS cross section requires specification of the following information
 
 * __`obs`__: the kind of observable (see below)
 * __`target`__: the kind of target (proton, deuteron, ratios, heavier nuclei)
 * __`lepton beam`__: the flavor and charge of the lepton beam
 * __`current`__: the vector boson current (neutral or charged)
-* ...and in principle also the lepton beam (e, mu, or tau) is needed, but unless one considers taus or nu_taus it is immaterial
 
 ## Kinematic variables
 
 * __`X` or `x`:__ Bjorken x
-* __`Q2` or `q2`:__ four momentum squared (GeV)
+* __`Q2` or `q2`:__ four momentum squared (GeV^2/c^2)
 * __`Y` or `y`:__ invariant inelasticity
-* __`Elab`__: Lab energy of the collision (GeV)
+* __`Elab`__: Lab energy of the collision (GeV/c)
 
 ## Allowed values for each column
 
@@ -69,8 +92,8 @@ Note that ratios of structure functions or cross sections are indicated in the `
 * `p/d` for the proton/deuteron ratio, e.g., from NMC
 * `n/d` for the neutron/deuteron ratio, e.g., from BONUS
 * Nuclei can also be included in the future, e.g., 
-  * `A_12_6` for 12Ca
-  * `A_82_207` for 207Pb
+  * `A_12_6` for 12C
+  * `A_207_82` for 207Pb
   * attention: the Dueteron would be `A_2_1` --> so that in the current conventions `A_2_1 = 2*d` 
 
 ### __`lepton beam`__:
