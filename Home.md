@@ -1,33 +1,8 @@
 Welcome to the CJ-database wiki!
 For now all info in one page - will make it better later
 
-# Plain text format
-The plain data files in the `data/CJ` directory are used as input files to the CJ global fitting program. 
-
-## Filename convention: 
-`{experiment name}_{observable}{target}`
-
-*An additional `_c` as suffix indicates the correlated errors are provided.
-
-## Data file example:
-In `data/CJ/slac_p_c`:
-
-`slac,F2,p target` ------------- data content
-
-`converted from 10010.xlsx` ----- additional notes (in this case, the data table ID)
-
-`*`
-
-`0.0210  13` ------------------- normalization factor in fraction, and number of correlated errors
-
-In the header column: 
-`x      Q2       F2   Ebeam      stat   sys_tot     sys_u   dsy  dse  drc ...` 
-* `stat`: total statistical error
-* `sys_tot`: total systematic error (all correlated and uncorrelated errors added in quadrature)
-* `day, dse, doc...`: names of the 13 sources of correlated error. 
-
-# Data tables format
-（compatible with JAM-database. Data are provided in both xlsx and csv format)
+# Dataframe format
+（Data are provided in both xlsx and csv format under directory `data/dataframe`, can be easily read into a dataframe)
 
 ## Headers - generalities
 
@@ -109,3 +84,29 @@ Examples:
 ### __`current`__
   * `NC` = neutral current
   * `CC` = charged current
+
+
+# Plain text format (deprecated)
+The plain data files in the `data/text` directory are used as input files to the CJ global fitting program. 
+
+## Filename convention: 
+`{experiment name}_{observable}{target}`
+
+*An additional `_c` as suffix indicates the correlated errors are provided.
+
+## Data file example:
+In `data/text/slac_p_c`:
+
+`slac,F2,p target` ------------- data content
+
+`converted from 10010.xlsx` ----- additional notes (in this case, the data table ID)
+
+`*`
+
+`0.0210  13` ------------------- normalization factor in fraction, and number of correlated errors
+
+In the header column: 
+`x      Q2       F2   Ebeam      stat   sys_tot     sys_u   dsy  dse  drc ...` 
+* `stat`: total statistical error
+* `sys_tot`: total systematic error (all correlated and uncorrelated errors added in quadrature)
+* `day, dse, doc...`: names of the 13 sources of correlated error. 
